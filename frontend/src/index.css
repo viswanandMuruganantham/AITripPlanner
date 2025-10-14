@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.asdf{
+    border: 2px solid red;
+}
+
+
+/* Container */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.form input {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+.form button {
+  padding: 12px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* Timeline */
+.timeline-container {
+  margin-top: 40px;
+}
+
+.timeline-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  background: linear-gradient(to right, #3498db, #1abc9c);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 30px;
+}
+
+/* Timeline vertical line */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+  border-left: 4px solid #3498db;
+}
+
+/* Timeline item */
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+/* Timeline dot */
+.timeline-dot {
+  position: absolute;
+  left: -12px;
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  background-color: #3498db;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Timeline content */
+.timeline-content {
+  background: linear-gradient(to right, #ecf5ff, #ffffff);
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.timeline-content .day {
+  font-size: 20px;
+  font-weight: bold;
+  color: #2980b9;
+  margin-bottom: 5px;
+}
+
+.timeline-content .location {
+  font-style: italic;
+  color: #7f8c8d;
+  margin-bottom: 8px;
+}
+
+.timeline-content .activity {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.timeline-content .notes {
+  font-size: 14px;
+  color: #555;
+}

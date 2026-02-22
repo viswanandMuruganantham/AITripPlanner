@@ -2,7 +2,7 @@ const axios = require('axios');
 
 async function generateTripPlan(preferences, apiKey) {
 const prompt = `
-  Generate a ${preferences.days}-day travel itinerary for a ${preferences.travelStyle} traveler.
+  Generate a ${preferences.days}-day travel itinerary for a ${preferences.travelStyle} traveler with a ${preferences.budget || 'medium'} budget.
   Start from: ${preferences.startLocation}.
   Destination : ${preferences.destinationType}.
   Traveler interests: ${preferences.interests.join(", ")}.
@@ -12,20 +12,38 @@ const prompt = `
   - Location name
   - Activity
   - Notes
-  - Approximate distance (in kilometers) from the starting location.
+  - Approximate distance (in kilometers) from the starting location
+  - Hotel suggestion in ${preferences.budget || 'medium'} budget range (include name, approximate price per night, rating)
+  - Estimated daily cost breakdown (accommodation, food, activities, transportation)
 
-  Return the response as a valid JSON array. Example format:
+  Also provide total estimated cost for the entire trip.
 
-  [
-    {
-      "day": "Day 1",
-      "location": "Mahabalipuram",
-      "activity": "Visit Shore Temple and beaches",
-      "notes": "Start early to enjoy the sunrise",
-      "distance": "57 km"
-    },
-    ...
-  ]
+  Return the response as a valid JSON object with two keys: "plan" (array) and "totalCost" (object). Example format:
+
+  {
+    "plan": [
+      {
+        "day": "Day 1",
+        "location": "Mahabalipuram",
+        "activity": "Visit Shore Temple and beaches",
+        "notes": "Start early to enjoy the sunrise",
+        "distance": "57 km",
+        "hotel": {
+          "name": "Hotel Example",
+          "price": "$50-80/night",
+          "rating": "4.2/5"
+        }
+      },
+      ...
+    ],
+    "totalCost": {
+      "accommodation": 400,
+      "food": 150,
+      "activities": 100,
+      "transportation": 200,
+      "total": 850
+    }
+  }
   `;
 
 

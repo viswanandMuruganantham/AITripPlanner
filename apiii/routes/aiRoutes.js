@@ -12,9 +12,15 @@ router.post('/plan', async (req, res) => {
   }
 
   try {
-    const plan = await generateTripPlan(preferences, 'AIzaSyAwVRnpaWzNUB64TxD_guRpOB73Dcyl9-k');
-    console.log("Generated plan:", plan);
-    res.json({ plan });
+    const result = await generateTripPlan(preferences, 'AIzaSyAwVRnpaWzNUB64TxD_guRpOB73Dcyl9-k');
+    console.log("Generated result:", result);
+
+    // Handle both old array format and new object format
+    if (Array.isArray(result)) {
+      res.json({ plan: result, totalCost: null });
+    } else {
+      res.json(result);
+    }
   } catch (err) {
     const status = err.response?.status || 500;
     const message = err.response?.data?.error?.message || "Error generating trip plan";
